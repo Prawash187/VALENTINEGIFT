@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Always You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: url("background.jpg") center/cover no-repeat fixed;
+    min-height: 100vh;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -1;
+  }
+
+  .box {
+    max-width: 900px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+  }
+
+  h1 {
+    text-align: center;
+    color: #b30059;
+    margin-bottom: 25px;
+  }
+
+  .line {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 1s ease;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .line.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .final {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 30px;
+  }
+
+  /* 📸 PHOTO GRID */
+  .photo-grid {
+    display: none;
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .photo-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: scale(0.96);
+    animation: fadeIn 1.5s ease forwards;
+  }
+
+  .photo-grid img:hover {
+    transform: scale(1.03);
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* 💋 KISS EMOJI */
+  .kiss {
+    position: fixed;
+    top: -40px;
+    font-size: 28px;
+    animation: fall linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<audio id="music" loop>
+  <source src="love-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+  <h1>For the Man Who Always Shows Up ❤️</h1>
+
+  <p> We’ve been together for almost two years now one year and ten months of growing, learning, and choosing each other.
+We started this journey in the same college, side by side, dreaming together. And along the way, life asked more of you.
+
+<p> You didn’t just get busy  you took on responsibility.
+You started working, became a teacher, took extra tuition classes, and carried so many roles at once.
+You manage your work, your students, your family responsibilities and still, you never stopped being there for me.</p>
+<p>
+I see how much you handle.
+I see how much you give.
+And I want you to know how incredibly proud I am of you.</p>
+<p>
+But somewhere in all of this, I forgot to see you clearly.
+Even though I understood how busy and tired you were, I still felt unloved at times.
+Instead of being patient and understanding, I let my anger speak.
+I questioned your love instead of trusting it.</p>
+<p>
+I’m truly sorry for that.
+
+I’m sorry that I couldn’t love you the way you needed me to.
+I’m sorry that I wasn’t emotionally supportive when you were giving so much of yourself to everyone  including me.</p>
+<p>
+The truth is you have never failed to love me.
+Even on your busiest days, you chose me.
+You listened to me, made time for me, and made me feel seen, valued, and loved in the quietest, most genuine ways.</p>
+<p>
+You have always been there for me  loving me, supporting me, believing in me, and pushing me to become a better version of myself.</p>
+<p>
+I know I haven’t always loved you the way you deserved  but I want to do better.</p>
+<p>
+I want to be more patient, more understanding, and more emotionally present.</p>
+<p>
+I want to grow, because loving you makes me want to be better.</p>
+
+<p>
+I don’t promise to be perfect 
+but I promise to keep choosing you,
+to listen more,
+to love you more gently,
+and to stand beside you the way you have always stood beside me.</p>
+
+<p>
+Thank you for choosing me, every single day.</p>
+
+<p>
+I love you  deeply, sincerely, and with all my heart. ❤️
+</p>
+
+<p>
+This is me choosing you  today, and always.</p>
+
+
+
+  <!-- 📸 PHOTO GRID -->
+  <div class="photo-grid" id="photoGrid">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+    <img src="photo6.jpg">
+    <img src="backgroung.jpg">
+    <!-- add more photos if you want -->
+  </div>
+</div>
+
+<script>
+  const music = document.getElementById("music");
+  music.volume = 0.4;
+  music.play();
+
+  const lines = document.querySelectorAll(".line");
+  let index = 0;
+
+  function showNextLine() {
+    if (index < lines.length) {
+      lines[index].classList.add("show");
+      index++;
+      setTimeout(showNextLine, 800);
+    } else {
+      setTimeout(startKisses, 1200);
+      setTimeout(showGrid, 2500);
+    }
+  }
+  showNextLine();
+
+  function startKisses() {
+    setInterval(() => {
+      const kiss = document.createElement("div");
+      kiss.className = "kiss";
+      kiss.innerText = "💋";
+      kiss.style.left = Math.random() * 100 + "vw";
+      kiss.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(kiss);
+      setTimeout(() => kiss.remove(), 6000);
+    }, 450);
+  }
+
+  function showGrid() {
+    const grid = document.getElementById("photoGrid");
+    grid.style.display = "grid";
+    grid.scrollIntoView({ behavior: "smooth" });
+  }
+
+  // 🔁 Optional redirect (remove if you don’t want it)
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 30000);
+</script>
+
+</body>
+</html>

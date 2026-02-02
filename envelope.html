@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Open Me 💌</title>
+  <style>
+    body {
+      background: #ffe6f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .envelope {
+      width: 220px;
+      height: 140px;
+      background: #ff4d88;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      animation: float 2s infinite;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-top: 70px solid #ff80aa;
+    }
+    @keyframes float {
+      50% { transform: translateY(-12px); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()"></div>
+
+<script>
+function openLetter() {
+  localStorage.setItem("playMusic", "yes");
+  window.location.href = "letter.html";
+}
+</script>
+
+</body>
+</html>

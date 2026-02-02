@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Answer 💖</title>
+  <style>
+    body {
+      background: #fff0f6;
+      text-align: center;
+      font-family: Arial;
+      padding: 40px;
+    }
+    img {
+      width: 120px;
+      border-radius: 15px;
+      margin: 10px;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      margin: 15px;
+    }
+    #yes { background: #ff4d88; color: white; }
+    #no { background: #ccc; position: absolute; }
+  </style>
+</head>
+
+<body>
+
+<h1>You asked me to be your Valentine 💌</h1>
+<p>This is my answer…</p>
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+
+<br>
+
+<button id="yes" onclick="goNext()">YES 💘</button>
+<button id="no" onmouseover="moveNo()">NO 🙃</button>
+
+<script>
+function moveNo() {
+  const b = document.getElementById("no");
+  b.style.left = Math.random() * 80 + "%";
+  b.style.top = Math.random() * 80 + "%";
+}
+function goNext() {
+  window.location.href = "envelope.html";
+}
+</script>
+
+</body>
+</html>

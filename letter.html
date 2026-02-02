@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Heart 💖</title>
+  <style>
+    body {
+      background: #fff;
+      font-family: Arial;
+      padding: 30px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .card {
+      background: #ffe6ef;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 700px;
+      margin: auto;
+    }
+    img {
+      width: 140px;
+      border-radius: 15px;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+      margin: 10px;
+    }
+    .kiss {
+      position: fixed;
+      top: -50px;
+      font-size: 30px;
+      animation: fall 4s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+    #gift {
+      display: none;
+      font-size: 40px;
+      margin-top: 20px;
+      animation: pop 1s infinite alternate;
+    }
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="love-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h2 id="typing"></h2>
+
+  <img src="photo2.jpg">
+  <img src="photo3.jpg">
+
+  <hr>
+
+  <h3>Little Love Game 💭</h3>
+  <p id="q"></p>
+
+  <button onclick="answer(true)">You 💖</button>
+  <button onclick="answer(false)">Anything else</button>
+
+  <div id="gift">🎁💋💋💋💋💋</div>
+</div>
+
+<script>
+/* 🎶 MUSIC FADE IN */
+if (localStorage.getItem("playMusic") === "yes") {
+  const m = document.getElementById("music");
+  m.volume = 0;
+  m.play();
+  let v = 0;
+  const fade = setInterval(() => {
+    if (v < 0.4) { v += 0.02; m.volume = v; }
+    else clearInterval(fade);
+  }, 200);
+}
+
+/* ⌨️ TYPING EFFECT */
+const text = `This is my YES… 💗
+I may not always say it perfectly,
+but loving you is something I choose every day.
+You are my safe place, my comfort, my person.
+
+So now let me ask you…
+Will you be my Valentine? ❤️`;
+
+let i = 0;
+const typing = document.getElementById("typing");
+const typer = setInterval(() => {
+  typing.innerText += text[i];
+  i++;
+  if (i === text.length) clearInterval(typer);
+}, 50);
+
+/* 💭 LOVE GAME */
+const questions = [
+  "Who do I feel safest with?",
+  "Who do I choose every day?",
+  "Who owns my heart?"
+];
+let qi = 0;
+document.getElementById("q").innerText = questions[qi];
+
+function answer(correct) {
+  if (!correct) {
+    alert("No wrong answers… but my heart says YOU 💖");
+    return;
+  }
+  qi++;
+  if (qi < questions.length) {
+    document.getElementById("q").innerText = questions[qi];
+  } else {
+    showGift();
+  }
+}
+
+function showGift() {
+  document.getElementById("gift").style.display = "block";
+
+  // 💋 rain
+  for (let i = 0; i < 30; i++) {
+    const k = document.createElement("div");
+    k.className = "kiss";
+    k.innerText = "💋";
+    k.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(k);
+    setTimeout(() => k.remove(), 4000);
+  }
+
+  // ⏳ move to appreciation page
+  setTimeout(() => {
+    window.location.href = "appreciation.html";
+  }, 3500);
+}
+</script>
+
+</script>
+
+</body>
+</html>
